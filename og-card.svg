@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+  <!-- Pure Apple White Canvas -->
+  <rect width="1200" height="630" fill="#FFFFFF"/>
+
+  <!-- Quiet Header -->
+  <text x="84" y="102" fill="#86868B" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="20" font-weight="500">National University of Singapore</text>
+  <text x="84" y="182" fill="#1D1D1F" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif" font-size="68" font-weight="600" letter-spacing="-0.038em">Yihong Chen</text>
+  <text x="84" y="232" fill="#6E6E73" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif" font-size="25" font-weight="400" letter-spacing="-0.015em">Local-first desktop apps, developer CLIs, and RL controllers for real hardware.</text>
+
+  <!-- Quiet Apple Gray Bento Tiles (No Shadows, No Glows) -->
+  <rect x="84" y="288" width="332" height="232" rx="22" fill="#F5F5F7"/>
+  <text x="114" y="328" fill="#86868B" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="14" font-weight="500">Developer CLI · npm</text>
+  <text x="114" y="370" fill="#1D1D1F" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="28" font-weight="600" letter-spacing="-0.025em">tokenfat</text>
+  <text x="114" y="404" fill="#6E6E73" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="16">Local token-waste auditor</text>
+  <text x="114" y="428" fill="#6E6E73" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="16">&amp; active hooks for AI coding.</text>
+  <rect x="114" y="458" width="272" height="36" rx="8" fill="#FFFFFF" stroke="rgba(0,0,0,0.06)"/>
+  <text x="130" y="481" fill="#1D1D1F" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="14">$ npx tokenfat</text>
+
+  <rect x="434" y="288" width="332" height="232" rx="22" fill="#F5F5F7"/>
+  <text x="464" y="328" fill="#86868B" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="14" font-weight="500">Desktop App · Mac / Windows</text>
+  <text x="464" y="370" fill="#1D1D1F" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="25" font-weight="600" letter-spacing="-0.025em">careerplatform-local</text>
+  <text x="464" y="404" fill="#6E6E73" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="16">求职罗盘 · Local-first recruiting</text>
+  <text x="464" y="428" fill="#6E6E73" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="16">mail sync, autofill &amp; Kanban.</text>
+  <text x="464" y="482" fill="#0066CC" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="15" font-weight="500">Electron · Next.js 16 · Prisma</text>
+
+  <rect x="784" y="288" width="332" height="232" rx="22" fill="#F5F5F7"/>
+  <text x="814" y="328" fill="#86868B" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="14" font-weight="500">Hardware RL &amp; Acoustics</text>
+  <text x="814" y="370" fill="#1D1D1F" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="22" font-weight="600" letter-spacing="-0.02em">pendulum-ppo-sim2real</text>
+  <text x="814" y="396" fill="#6E6E73" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="15">PPO vs LQR · 250 Hz hardware</text>
+  <line x1="814" y1="418" x2="1086" y2="418" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+  <text x="814" y="452" fill="#1D1D1F" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="22" font-weight="600" letter-spacing="-0.02em">me5106-p3-band-split</text>
+  <text x="814" y="478" fill="#6E6E73" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif" font-size="15">55.5 kHz vs EWT · LPBF acoustics</text>
+
+  <!-- Hairline Footer -->
+  <line x1="84" y1="558" x2="1116" y2="558" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+  <text x="84" y="592" fill="#86868B" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="15">yihongchen772-alt.github.io</text>
+  <text x="894" y="592" fill="#0066CC" font-family="'SF Mono', ui-monospace, Menlo, monospace" font-size="15">github.com/yihongchen772-alt</text>
+</svg>
