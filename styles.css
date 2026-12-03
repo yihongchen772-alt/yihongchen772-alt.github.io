@@ -389,6 +389,7 @@ button {
   gap: 16px;
 }
 
+.span-12 { grid-column: span 12; }
 .span-7 { grid-column: span 7; }
 .span-5 { grid-column: span 5; }
 .span-6 { grid-column: span 6; }
@@ -402,6 +403,34 @@ button {
   border-radius: var(--radius-tile);
   padding: 32px 34px;
   transition: background-color 0.22s var(--ease), transform 0.28s var(--ease), border-color 0.22s var(--ease);
+}
+
+/* Horizontal Editorial Span-12 Tile */
+.tile.tile-wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 28px 38px;
+  align-items: center;
+}
+
+.tile-wide-copy {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
+
+.tile-wide-copy .tile-desc {
+  margin-bottom: 0;
+}
+
+.tile-wide-copy .tile-links {
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.tile-wide .figure-inset {
+  margin-top: 0;
 }
 
 .tile:hover {
@@ -619,9 +648,10 @@ button {
 }
 
 .figure-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
   margin-top: 12px;
   padding-top: 12px;
   border-top: 1px solid var(--border);
@@ -804,10 +834,20 @@ button {
     grid-template-columns: 1fr;
   }
 
+  .span-12,
   .span-7,
   .span-5,
   .span-6 {
     grid-column: span 1;
+  }
+
+  .tile.tile-wide {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .tile-wide-copy .tile-links {
+    padding-top: 18px;
   }
 
   .index-row {
@@ -858,7 +898,7 @@ button {
   }
 
   .figure-stats {
-    grid-template-columns: 1fr;
+    flex-direction: column;
     gap: 8px;
   }
 

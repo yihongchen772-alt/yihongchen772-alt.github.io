@@ -3,9 +3,10 @@
 
   const THEME_KEY = 'yc-theme';
   const LANG_KEY = 'yc-lang';
-  const STARS_CACHE_KEY = 'yc-gh-stars-v2';
+  const STARS_CACHE_KEY = 'yc-gh-stars-v3';
   const STARS_TTL_MS = 15 * 60 * 1000;
   const GITHUB_USER = 'yihongchen772-alt';
+  const EXTRA_PUBLIC_REPOS = ['Er1k99/IsaacLab-Factory'];
 
   const TRANSLATIONS = {
     en: {
@@ -37,6 +38,12 @@
       'pend.st1': 'Peak |S|',
       'pend.st2': 'Offset centring',
       'pend.st3': 'Push recovery',
+      'isaac.meta': 'Robotic Manipulation · Isaac Lab',
+      'isaac.desc': 'Standalone Isaac Lab task (Isaac-Factory-PegInsert-Local-Direct-v0) for GPU-parallel Franka 8 mm peg-in-hole insertion with 6D end-effector pose delta control. Benchmarks PPO (MLP, GRU, LSTM, Transformer), SAC, TD3, and scripted/RRT classical baselines.',
+      'isaac.figTitle': 'Franka 8 mm peg-in-hole · 6D pose delta',
+      'isaac.st1': 'Task',
+      'isaac.st2': 'Control',
+      'isaac.st3': 'Policies',
       'me5106.meta': 'Signal Processing · NUS ME5106',
       'me5106.desc': 'Controlled acoustic band-splitting study for LPBF laser power and scan speed prediction. Shows that adaptive Empirical Wavelet Transform gains stem from isolating an intrinsic 55.5 kHz measurement-chain spectral trough (379/380 splits), which a fixed 55.5 kHz split matches statistically.',
       'me5106.figTitle': 'LPBF acoustic spectrum · 0–120 kHz',
@@ -79,6 +86,12 @@
       'pend.st1': '峰值灵敏度 |S|',
       'pend.st2': '偏置回中误差',
       'pend.st3': '扰动恢复时间',
+      'isaac.meta': '机械臂操作 · Isaac Lab',
+      'isaac.desc': '独立封装的 Isaac Lab 机械臂插孔任务（Franka 8 mm 轴孔装配，GPU 并行仿真），横向对比 PPO（MLP/GRU/LSTM/Transformer）、SAC、TD3 与 RRT 经典基线。',
+      'isaac.figTitle': 'Franka 8 mm 轴孔装配 · 6D 末端位姿增量',
+      'isaac.st1': '任务场景',
+      'isaac.st2': '动作空间',
+      'isaac.st3': '对照算法',
       'me5106.meta': '信号处理 · NUS ME5106',
       'me5106.desc': '针对 LPBF 激光功率与扫描速度预测的声学分带对照实验。证明自适应 EWT 的提升源自识别测量链固有的 55.5 kHz 谱谷（380 折中 379 折收敛至同一边界），将边界固定在 55.5 kHz 即可达到统计等效精度。',
       'me5106.figTitle': 'LPBF 声学频谱 · 0–120 kHz',
@@ -292,26 +305,37 @@
       }
     } catch (e) {}
 
-    try {
-      const res = await fetch(
-        `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100`,
-        { headers: { Accept: 'application/vnd.github+json' } }
-      );
-      if (!res.ok) return;
-      const repos = await res.json();
-      if (!Array.isArray(repos)) return;
-      const stars = {};
-      repos.forEach((r) => {
-        if (r && typeof r.name === 'string' && typeof r.stargazers_count === 'number') {
-          stars[r.name] = r.stargazers_count;
-        }
-      });
+    const stars = {};
+    const headers = { Accept: 'application/vnd.github+json' };
+
+    await Promise.allSettled([
+      fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100`, { headers })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((repos) => {
+          if (!Array.isArray(repos)) return;
+          repos.forEach((r) => {
+            if (r && typeof r.name === 'string' && typeof r.stargazers_count === 'number') {
+              stars[r.name] = r.stargazers_count;
+              stars[`${GITHUB_USER}/${r.name}`] = r.stargazers_count;
+            }
+          });
+        }),
+      ...EXTRA_PUBLIC_REPOS.map((fullName) =>
+        fetch(`https://api.github.com/repos/${fullName}`, { headers })
+          .then((res) => (res.ok ? res.json() : null))
+          .then((repo) => {
+            if (repo && typeof repo.stargazers_count === 'number') {
+              stars[fullName] = repo.stargazers_count;
+            }
+          })
+      ),
+    ]);
+
+    if (Object.keys(stars).length > 0) {
       applyStarCounts(stars);
       try {
         sessionStorage.setItem(STARS_CACHE_KEY, JSON.stringify({ ts: Date.now(), stars }));
       } catch (e) {}
-    } catch (e) {
-      // Static fallback stays visible
     }
   }
 
