@@ -7,7 +7,7 @@
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- 中英文 ----------
-  const titles = { zh: '陈奕宏 · 运动控制与机器人学习', en: 'Yihong Chen · Motion control & robot learning' };
+  const titles = { zh: '陈奕宏', en: 'Yihong Chen' };
   function setLang(lang, remember) {
     root.dataset.lang = lang;
     root.lang = lang === 'zh' ? 'zh-CN' : 'en';

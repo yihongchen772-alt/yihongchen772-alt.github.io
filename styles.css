@@ -485,3 +485,5 @@ html.og .og-only { display: block; margin-top: 30px; font-size: 17px; font-weigh
   .hero-phone { transform: scale(0.9); transform-origin: top center; margin-bottom: -60px; }
   .get { padding: 0 13px; }
 }
+p { text-wrap: pretty; }
+html[data-lang="zh"] p, html[data-lang="zh"] li { word-break: keep-all; overflow-wrap: break-word; }
